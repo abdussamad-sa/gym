@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRONFORGE — Luxury Fitness & Transformation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #080808;
+      --bg-card: #121212;
+      --bg-elevated: #1a1a1a;
+      --neon-lime: #CCFF00;
+      --crimson: #FF2E2E;
+      --text-main: #F4F4F4;
+      --text-muted: #9A9A9A;
+      --border: rgba(255, 255, 255, 0.08);
+      --transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #080808; }
+    ::-webkit-scrollbar-thumb { background: var(--neon-lime); border-radius: 4px; }
+
+    /* Ambient Background Glow */
+    .ambient-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      filter: blur(150px);
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatGlow 10s ease-in-out infinite alternate;
+    }
+    .glow-1 { top: -150px; left: -100px; background: var(--neon-lime); }
+    .glow-2 { bottom: -150px; right: -100px; background: var(--crimson); animation-delay: -5s; }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 40px) scale(1.2); }
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(8, 8, 8, 0.75);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .logo {
+      font-family: 'Anton', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      color: var(--text-main);
+      text-decoration: none;
+      position: relative;
+    }
+    .logo span { color: var(--neon-lime); text-shadow: 0 0 18px rgba(204, 255, 0, 0.6); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      transition: var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--neon-lime);
+      box-shadow: 0 0 10px var(--neon-lime);
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--text-main); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Magnetic Neon Button */
+    .btn-neon {
+      background: var(--neon-lime);
+      color: #080808;
+      border: none;
+      padding: 12px 28px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 4px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: 0 0 20px rgba(204, 255, 0, 0.25);
+    }
+    .btn-neon::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      transition: 0.5s;
+    }
+    .btn-neon:hover::before { left: 100%; }
+    .btn-neon:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 0 35px rgba(204, 255, 0, 0.7);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 12px 28px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-outline:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      box-shadow: 0 0 25px rgba(255, 46, 46, 0.35);
+      transform: translateY(-3px);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 120px 6% 60px;
+      position: relative;
+      z-index: 1;
+      background:
+        linear-gradient(to bottom, rgba(8,8,8,0.65), rgba(8,8,8,0.96)),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--neon-lime);
+      color: var(--neon-lime);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      background: rgba(204, 255, 0, 0.08);
+      animation: pulseBadge 2s infinite;
+    }
+    @keyframes pulseBadge {
+      0%, 100% { box-shadow: 0 0 10px rgba(204, 255, 0, 0.2); }
+      50% { box-shadow: 0 0 25px rgba(204, 255, 0, 0.6); }
+    }
+
+    .hero h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 .stroke {
+      -webkit-text-stroke: 2px var(--text-main);
+      color: transparent;
+      transition: var(--transition);
+    }
+    .hero h1:hover .stroke {
+      color: var(--neon-lime);
+      -webkit-text-stroke: 2px var(--neon-lime);
+      text-shadow: 0 0 40px rgba(204, 255, 0, 0.5);
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Marquee Strip */
+    .marquee {
+      background: var(--neon-lime);
+      color: #080808;
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: 'Anton', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 3px;
+      transform: rotate(-1deg) scale(1.02);
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 30px rgba(204, 255, 0, 0.3);
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 18s linear infinite;
+    }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Section Defaults */
+    section {
+      padding: 100px 6%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .section-header span {
+      color: var(--crimson);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .section-header h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(45px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Before & After Hover Reveal Cards */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .ba-card {
+      position: relative;
+      height: 440px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .ba-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--neon-lime);
+      box-shadow: 0 20px 50px rgba(204, 255, 0, 0.18);
+    }
+
+    .ba-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: clip-path 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s ease;
+    }
+
+    .ba-img-before {
+      filter: grayscale(100%) contrast(1.1) brightness(0.75);
+      z-index: 1;
+    }
+
+    .ba-img-after {
+      z-index: 2;
+      clip-path: inset(0 100% 0 0);
+    }
+
+    .ba-card:hover .ba-img-after {
+      clip-path: inset(0 0 0 0);
+      transform: scale(1.05);
+    }
+
+    /* Glowing Laser Divider Line on Hover */
+    .ba-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--neon-lime);
+      box-shadow: 0 0 20px var(--neon-lime), 0 0 40px var(--neon-lime);
+      z-index: 3;
+      transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s;
+      opacity: 0;
+    }
+    .ba-card:hover::after {
+      left: 100%;
+      opacity: 1;
+    }
+
+    .ba-badge {
+      position: absolute;
+      top: 16px;
+      padding: 6px 14px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: 4px;
+      z-index: 4;
+      transition: var(--transition);
+    }
+    .badge-before { left: 16px; background: rgba(0,0,0,0.8); color: #fff; border: 1px solid #555; }
+    .badge-after { right: 16px; background: var(--neon-lime); color: #080808; opacity: 0; transform: translateX(10px); }
+    .ba-card:hover .badge-after { opacity: 1; transform: translateX(0); }
+    .ba-card:hover .badge-before { opacity: 0; }
+
+    .ba-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px;
+      background: linear-gradient(to top, rgba(8,8,8,0.95), transparent);
+      z-index: 4;
+    }
+    .ba-info h3 { font-size: 1.4rem; margin-bottom: 4px; }
+    .ba-info p { color: var(--neon-lime); font-size: 0.9rem; font-weight: 600; }
+
+    /* Interactive Draggable Before/After Slider */
+    .slider-container {
+      max-width: 900px;
+      height: 480px;
+      margin: 70px auto 0;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+      user-select: none;
+    }
+    .slider-container img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .slider-before {
+      filter: grayscale(100%) brightness(0.7);
+    }
+    .slider-after-wrap {
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      overflow: hidden;
+      border-right: 3px solid var(--neon-lime);
+      box-shadow: 0 0 25px rgba(204, 255, 0, 0.5);
+    }
+    .slider-after-wrap img {
+      width: 900px;
+      max-width: none;
+    }
+    .slider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      background: var(--neon-lime);
+      color: #080808;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      box-shadow: 0 0 25px var(--neon-lime);
+      cursor: ew-resize;
+      z-index: 10;
+    }
+
+    /* 3D Tilting Program Cards */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      perspective: 1000px;
+    }
+
+    .program-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+      transform-style: preserve-3d;
+    }
+    .program-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(204, 255, 0, 0.14), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .program-card:hover {
+      border-color: var(--neon-lime);
+      box-shadow: 0 20px 45px rgba(204, 255, 0, 0.12);
+    }
+    .program-card:hover::before { opacity: 1; }
+
+    .program-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 3rem;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+      transition: var(--transition);
+    }
+    .program-card:hover .program-num {
+      color: var(--neon-lime);
+      transform: translateX(8px);
+    }
+    .program-card h3 { font-size: 1.5rem; margin: 14px 0 10px; }
+    .program-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Trainer Cards */
+    .trainers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .trainer-card {
+      position: relative;
+      height: 380px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .trainer-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      transition: var(--transition);
+    }
+    .trainer-card:hover img {
+      filter: grayscale(0%);
+      transform: scale(1.08);
+    }
+    .trainer-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.95) 10%, transparent 65%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      transition: var(--transition);
+    }
+    .trainer-overlay h3 { font-size: 1.4rem; }
+    .trainer-overlay span { color: var(--crimson); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
+    .trainer-socials {
+      margin-top: 10px;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: var(--transition);
+      color: var(--neon-lime);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .trainer-card:hover .trainer-socials { opacity: 1; transform: translateY(0); }
+
+    /* Pricing Tiers */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--neon-lime);
+      box-shadow: 0 0 35px rgba(204, 255, 0, 0.15);
+      transform: scale(1.03);
+    }
+    .price-card:hover {
+      transform: translateY(-12px) scale(1.03);
+      border-color: var(--neon-lime);
+      box-shadow: 0 25px 50px rgba(204, 255, 0, 0.22);
+    }
+    .price-card h3 { font-size: 1.3rem; letter-spacing: 2px; text-transform: uppercase; }
+    .price {
+      font-family: 'Anton', sans-serif;
+      font-size: 3.5rem;
+      color: var(--neon-lime);
+      margin: 18px 0;
+    }
+    .price span { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; color: var(--text-muted); }
+    .price-card ul {
+      list-style: none;
+      margin: 24px 0 32px;
+      text-align: left;
+    }
+    .price-card ul li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 6%;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--neon-lime);
+      border-radius: 16px;
+      padding: 36px;
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      box-shadow: 0 0 50px rgba(204, 255, 0, 0.25);
+    }
+    .modal h3 { font-family: 'Anton', sans-serif; font-size: 2rem; margin-bottom: 8px; }
+    .modal p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
+    .modal input {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      background: #080808;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 6px;
+      font-family: inherit;
+    }
+    .modal input:focus { outline: none; border-color: var(--neon-lime); }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+    .modal-close:hover { color: var(--crimson); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .price-card.featured { transform: none; }
+      .slider-container { height: 340px; }
+      .slider-after-wrap img { width: 100vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="#" class="logo">IRON<span>FORGE</span></a>
+    <ul class="nav-links">
+      <li><a href="#transformations">Before & After</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#pricing">Membership</a></li>
+    </ul>
+    <button class="btn-neon" onclick="openModal()">Join Now</button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">Next-Gen Luxury Fitness Club</div>
+    <h1>FORGE YOUR <span class="stroke">ULTIMATE</span><br>PHYSIQUE</h1>
+    <p>High-intensity biomechanics, elite transformation coaching, and an atmosphere engineered to push you past every limit.</p>
+    <div class="hero-actions">
+      <button class="btn-neon" onclick="openModal()">Claim Free Trial</button>
+      <button class="btn-outline" onclick="document.getElementById('transformations').scrollIntoView()">View Transformations</button>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee">
+    <div class="marquee-track">
+      STRENGTH • HYPERTROPHY • FAT LOSS • 24/7 ACCESS • ELITE COACHES • RECOVERY LAB •
+      STRENGTH • HYPERTROPHY • FAT LOSS • 24/7 ACCESS • ELITE COACHES • RECOVERY LAB •
+    </div>
+  </div>
+
+  <!-- Before & After Section -->
+  <section id="transformations">
+    <div class="section-header reveal">
+      <span>Hover To Reveal Results</span>
+      <h2>BEFORE &amp; AFTER</h2>
+    </div>
+
+    <div class="ba-grid">
+      <!-- Card 1 -->
+      <div class="ba-card reveal">
+        <span class="ba-badge badge-before">Before • Week 1</span>
+        <span class="ba-badge badge-after">After • Week 12</span>
+        <img class="ba-img-before" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80" alt="Before" />
+        <img class="ba-img-after" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80" alt="After" />
+        <div class="ba-info">
+          <h3>Rohan Verma</h3>
+          <p>-14 KG Fat • +6 KG Lean Muscle</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="ba-card reveal">
+        <span class="ba-badge badge-before">Before • Week 1</span>
+        <span class="ba-badge badge-after">After • Week 16</span>
+        <img class="ba-img-before" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80" alt="Before" />
+        <img class="ba-img-after" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80" alt="After" />
+        <div class="ba-info">
+          <h3>Aryan Kapoor</h3>
+          <p>+9 KG Muscle • Shredded Core</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="ba-card reveal">
+        <span class="ba-badge badge-before">Before • Week 1</span>
+        <span class="ba-badge badge-after">After • Week 10</span>
+        <img class="ba-img-before" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" alt="Before" />
+        <img class="ba-img-after" src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?auto=format&fit=crop&w=800&q=80" alt="After" />
+        <div class="ba-info">
+          <h3>Neha Sharma</h3>
+          <p>-11 KG Fat • Athletic Tone</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Draggable Slider -->
+    <div class="slider-container reveal" id="baSlider">
+      <img class="slider-before" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80" alt="Before Gym" />
+      <div class="slider-after-wrap" id="afterWrap">
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1200&q=80" alt="After Transformation" />
+      </div>
+      <div class="slider-handle" id="sliderHandle">&#8596;</div>
+    </div>
+  </section>
+
+  <!-- Programs Section -->
+  <section id="programs">
+    <div class="section-header reveal">
+      <span>Engineered Training</span>
+      <h2>ELITE PROGRAMS</h2>
+    </div>
+
+    <div class="programs-grid">
+      <div class="program-card reveal tilt-card">
+        <div class="program-num">01</div>
+        <h3>Hypertrophy Lab</h3>
+        <p>Science-backed progressive overload routines designed for maximum lean muscle growth and symmetry.</p>
+      </div>
+      <div class="program-card reveal tilt-card">
+        <div class="program-num">02</div>
+        <h3>Metabolic Shred</h3>
+        <p>High-intensity interval conditioning combined with precision nutrition to strip fat while keeping strength.</p>
+      </div>
+      <div class="program-card reveal tilt-card">
+        <div class="program-num">03</div>
+        <h3>Power &amp; Strength</h3>
+        <p>Compound lift mastery using Olympic platforms, calibrated plates, and velocity-based tracking.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trainers Section -->
+  <section id="trainers">
+    <div class="section-header reveal">
+      <span>Meet The Pros</span>
+      <h2>HEAD COACHES</h2>
+    </div>
+
+    <div class="trainers-grid">
+      <div class="trainer-card reveal">
+        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=800&q=80" alt="Coach 1" />
+        <div class="trainer-overlay">
+          <h3>Vikram Rathore</h3>
+          <span>Strength &amp; Hypertrophy</span>
+          <div class="trainer-socials">10+ Yrs Exp • IFBB Pro Coach</div>
+        </div>
+      </div>
+      <div class="trainer-card reveal">
+        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=800&q=80" alt="Coach 2" />
+        <div class="trainer-overlay">
+          <h3>Priya Nair</h3>
+          <span>Fat Loss &amp; Mobility</span>
+          <div class="trainer-socials">8+ Yrs Exp • Nutrition Specialist</div>
+        </div>
+      </div>
+      <div class="trainer-card reveal">
+        <img src="https://images.unsplash.com/photo-1583454155184-870a1f63aebc?auto=format&fit=crop&w=800&q=80" alt="Coach 3" />
+        <div class="trainer-overlay">
+          <h3>Kabir Malhotra</h3>
+          <span>Athletic Conditioning</span>
+          <div class="trainer-socials">9+ Yrs Exp • CrossFit L3</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing">
+    <div class="section-header reveal">
+      <span>Invest In Yourself</span>
+      <h2>MEMBERSHIP PLANS</h2>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <h3>Standard</h3>
+        <div class="price">₹2,499<span> /mo</span></div>
+        <ul>
+          <li>Full Gym Floor Access</li>
+          <li>Locker &amp; Steam Room</li>
+          <li>Monthly Body Composition Scan</li>
+          <li>Group Cardio Classes</li>
+        </ul>
+        <button class="btn-outline" onclick="openModal()">Select Plan</button>
+      </div>
+
+      <div class="price-card featured reveal">
+        <h3>Pro Forge</h3>
+        <div class="price">₹4,999<span> /mo</span></div>
+        <ul>
+          <li>24/7 Biometric Access</li>
+          <li>Custom Diet &amp; Workout Plan</li>
+          <li>4 Personal Training Sessions</li>
+          <li>Ice Bath &amp; Recovery Lab</li>
+        </ul>
+        <button class="btn-neon" onclick="openModal()">Get Pro Access</button>
+      </div>
+
+      <div class="price-card reveal">
+        <h3>Elite 1-on-1</h3>
+        <div class="price">₹9,999<span> /mo</span></div>
+        <ul>
+          <li>Dedicated Head Coach</li>
+          <li>Unlimited Personal Training</li>
+          <li>Weekly Transformation Check-ins</li>
+          <li>VIP Lounge &amp; Supplements</li>
+        </ul>
+        <button class="btn-outline" onclick="openModal()">Go Elite</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 IRONFORGE Luxury Fitness Club. Built for champions.</p>
+  </footer>
+
+  <!-- Join Modal -->
+  <div class="modal-backdrop" id="joinModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3>CLAIM YOUR PASS</h3>
+      <p>Start your 3-day free VIP trial at IRONFORGE.</p>
+      <form onsubmit="submitForm(event)">
+        <input type="text" placeholder="Full Name" required />
+        <input type="tel" placeholder="Phone Number" required />
+        <input type="email" placeholder="Email Address" required />
+        <button type="submit" class="btn-neon" style="width:100%;">Book Free Trial</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Draggable Before/After Slider
+    const slider = document.getElementById('baSlider');
+    const afterWrap = document.getElementById('afterWrap');
+    const handle = document.getElementById('sliderHandle');
+    let isDragging = false;
+
+    const moveSlider = (clientX) => {
+      const rect = slider.getBoundingClientRect();
+      let pos = ((clientX - rect.left) / rect.width) * 100;
+      pos = Math.max(0, Math.min(100, pos));
+      afterWrap.style.width = pos + '%';
+      handle.style.left = pos + '%';
+    };
+
+    slider.addEventListener('mousedown', (e) => { isDragging = true; moveSlider(e.clientX); });
+    window.addEventListener('mouseup', () => isDragging = false);
+    window.addEventListener('mousemove', (e) => { if (isDragging) moveSlider(e.clientX); });
+
+    slider.addEventListener('touchstart', (e) => { isDragging = true; moveSlider(e.touches[0].clientX); });
+    window.addEventListener('touchend', () => isDragging = false);
+    window.addEventListener('touchmove', (e) => { if (isDragging) moveSlider(e.touches[0].clientX); });
+
+    // 3D Tilt Effect on Program Cards
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -8;
+        const rotateY = ((x - centerX) / centerX) * 8;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+      });
+    });
+
+    // Modal Controls
+    const modal = document.getElementById('joinModal');
+    function openModal() { modal.classList.add('open'); }
+    function closeModal() { modal.classList.remove('open'); }
+    function submitForm(e) {
+      e.preventDefault();
+      alert('VIP Free Trial Booked! Our team will contact you shortly.');
+      closeModal();
+    }
+  </script>
+</body>
+</html>
